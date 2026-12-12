@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in the Nix package or the NixOS / home-manager modules is broken.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Problems in the immurok app itself (daemon behaviour, CLI, GUI, firmware) belong
+        [upstream](https://github.com/immurok/app-linux-rs/issues). Security issues:
+        see [SECURITY.md](https://github.com/jbSdev/immurok-nix/blob/main/SECURITY.md), do not file them here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Configuration
+      description: Your `services.immurok` and `programs.immurok` settings.
+      render: nix
+    validations:
+      required: true
+  - type: input
+    id: rev
+    attributes:
+      label: immurok-nix revision
+      description: From your flake.lock, or the release tag.
+    validations:
+      required: true
+  - type: input
+    id: nixos
+    attributes:
+      label: NixOS version
+      description: Output of `nixos-version`.
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Device firmware version
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "`journalctl -u immurok-daemon -b` and, for dialog problems, `journalctl --user -u immurok-session-agent -b`."
+      render: text

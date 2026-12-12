@@ -1,0 +1,18 @@
+# Codeberg / Forgejo Actions. Hosted runners have no KVM, so the VM tests
+# (base, fallback, luks) run on GitHub or locally with `nix flake check`.
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: codeberg-medium
+    container:
+      image: nixos/nix:latest
+    steps:
+      - run: |
+          git clone "${{ github.server_url }}/${{ github.repository }}" src
+          cd src && git checkout "${{ github.sha }}"
+      - run: |
+          cd src && nix --extra-experimental-features 'nix-command flakes' build -L \
+            .#checks.x86_64-linux.package .#checks.x86_64-linux.home-manager \
+            .#checks.x86_64-linux.formatting

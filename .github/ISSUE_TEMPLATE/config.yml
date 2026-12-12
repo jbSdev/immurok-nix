@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Bug in the immurok app or firmware
+    url: https://github.com/immurok/app-linux-rs/issues
+    about: Daemon, CLI, GUI and firmware issues are tracked upstream.
+  - name: Security vulnerability
+    url: https://github.com/jbSdev/immurok-nix/security/advisories/new
+    about: Report privately; see SECURITY.md.

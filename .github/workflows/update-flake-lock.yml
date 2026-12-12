@@ -1,0 +1,22 @@
+name: update-flake-lock
+on:
+  schedule:
+    - cron: "0 4 * * 1" # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      # PRs opened with the default token do not trigger the check workflow;
+      # close and reopen the PR (or pass a PAT as `token`) to run it.
+      - uses: DeterminateSystems/update-flake-lock@v29
+        with:
+          pr-title: "flake.lock: update"
+          pr-labels: dependencies
