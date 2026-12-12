@@ -71,8 +71,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoBuildFlags = [ "--workspace" ];
   cargoTestFlags = [ "--workspace" ];
   checkFlags = [
-    # Assumes PID 1 belongs to another user; in the build sandbox it is ours.
+    # Both assume PID 1 belongs to another user; in the build sandbox it is ours.
     "--skip=tty::tests::pid_1_is_not_mine"
+    "--skip=tty::tests::renderer_ignores_pids_that_are_not_ours"
   ];
 
   postBuild = ''
